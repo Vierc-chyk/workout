@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Pro - Free Training Programs</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>💪 Workout Pro</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#workouts">Workouts</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Workout Pro</h2>
+                <p>Get fit with our free workout training programs!</p>
+                <a href="#workouts" class="btn-primary">Start Working Out</a>
+            </div>
+        </section>
+
+        <section id="categories" class="categories">
+            <h2>Workout Categories</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterWorkouts('strength')">
+                    <h3>🏋️ Strength Training</h3>
+                    <p>Build muscle and power</p>
+                </div>
+                <div class="category-card" onclick="filterWorkouts('cardio')">
+                    <h3>🏃 Cardio</h3>
+                    <p>Boost endurance & heart health</p>
+                </div>
+                <div class="category-card" onclick="filterWorkouts('yoga')">
+                    <h3>🧘 Yoga</h3>
+                    <p>Flexibility & mindfulness</p>
+                </div>
+                <div class="category-card" onclick="filterWorkouts('hiit')">
+                    <h3>⚡ HIIT</h3>
+                    <p>Quick intense workouts</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="workouts" class="workouts">
+            <h2>All Workouts</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterWorkouts('all')">All</button>
+                <button class="filter-btn" onclick="filterWorkouts('strength')">Strength</button>
+                <button class="filter-btn" onclick="filterWorkouts('cardio')">Cardio</button>
+                <button class="filter-btn" onclick="filterWorkouts('yoga')">Yoga</button>
+                <button class="filter-btn" onclick="filterWorkouts('hiit')">HIIT</button>
+            </div>
+            <div id="workout-container" class="workout-grid"></div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Workout Pro</h2>
+            <p>Workout Pro is a free platform offering various workout training programs for all fitness levels.</p>
+            <p>Built with HTML, CSS, and JavaScript - hosted on GitHub Pages</p>
+        </section>
+    </main>
+
+    <div id="workout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title"></h2>
+            <p class="modal-category" id="modal-category"></p>
+            <div class="modal-details">
+                <p><strong>⏱️ Duration:</strong> <span id="modal-duration"></span></p>
+                <p><strong>🎯 Level:</strong> <span id="modal-level"></span></p>
+                <p><strong>🔥 Calories:</strong> <span id="modal-calories"></span></p>
+            </div>
+            <h3>Exercises:</h3>
+            <ul id="modal-exercises"></ul>
+            <button class="btn-primary" onclick="startWorkout()">Start Workout</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Workout Pro. Made for fitness enthusiasts!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
